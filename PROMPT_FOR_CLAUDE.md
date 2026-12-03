@@ -2,6 +2,8 @@
 
 Copy the prompt below into Claude after sharing this repository.
 
+Repository: [Ron2512007/Re-vision](https://github.com/Ron2512007/Re-vision)
+
 ---
 
 You are helping me prepare my K14 Software Engineering project proposal. Read the repository before drafting, especially:
