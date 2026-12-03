@@ -4,6 +4,8 @@
 **Status:** Draft for review  
 **Working title:** An Intelligent Computer Vision System for Vehicle and Pedestrian Detection Using Selective Image-Region Processing
 
+> **Status and requirements warning:** This is a technical working draft, not a proposal ready to submit. The official K14 procedure in `.demo-assets/requirements/` says the project proposal should define the algorithmic problem and relevant algorithms without presenting the solution. This draft contains detailed solution steps and must be reshaped for that form. It also predates the documented language, white-box algorithm, and deployment requirements. See `PROJECT_REQUIREMENTS_SUMMARY.md` and confirm the approved scope with the supervisor.
+
 ## 1. Abstract
 
 This project proposes a local computer-vision application that analyzes a selected still image and detects cars and pedestrians. The application will mark each detected object with a labeled bounding box, report the box coordinates in image pixels, summarize whether each class is present, and show the processing time. The experiment will evaluate detection accuracy and runtime on representative images using a computer selected for the demonstration.
@@ -157,4 +159,4 @@ The initial HOG/SVM method is a deliberately simple baseline. Results may be lim
 - Demonstration computer and target image resolution.
 - Which source and newly collected images may be used and redistributed.
 - Required report language and expected academic level.
-- Whether the final scope requires only presence classification or object-level bounding-box detection. This draft follows the current project overview and includes bounding boxes.
+- Whether the approved scope requires only presence classification or object-level bounding-box detection. This working draft follows the current project overview and includes bounding boxes, but that scope still needs confirmation.

@@ -2,6 +2,8 @@
 
 ## Purpose
 
+> **Requirements:** The official K14 project criteria and procedure are in `.demo-assets/requirements/`. See `PROJECT_REQUIREMENTS_SUMMARY.md` before using this technical handoff. Current drafts do not establish approval or compliance with the language, white-box algorithm, deployment, or proposal-format requirements.
+
 This project is a local computer-vision experiment. The planned system accepts a still image frame and independently reports whether it contains a car and whether it contains a pedestrian. The intended final demonstration annotates each detected object with a bounding box and class, reports pixel coordinates, shows a yes/no presence result for each class, and measures processing time. The current implementation is an early car-only crop classifier; it does not yet implement pedestrian inference, full-frame object localization, multi-scale scanning, a graphical interface, or the planned timing/evaluation workflow.
 
 ## Proposal intent and algorithm
@@ -49,4 +51,4 @@ Use Python 3.13 as recorded in the README. Create a virtual environment and inst
 
 ## Guidance for the next LLM
 
-Treat `PROJECT_OVERVIEW.md` and `proposal_plan.md` as the intended system/proposal, and inspect `car_classifier.py`, `README.md`, and `results/classification_metrics.json` for what is actually implemented. Preserve the distinction between the planned two-class detector and the current car-only crop baseline. A sensible next milestone is to inspect and document dataset provenance/license, prepare pedestrian data and labeled full-frame scenes, and implement/evaluate localization with scene-separated splits.
+Read `PROJECT_REQUIREMENTS_SUMMARY.md` and the original requirement PDFs before making proposal or implementation decisions. Treat `PROJECT_OVERVIEW.md` as the intended localization concept, `proposal_plan.md` as a list of current facts and open decisions, and `PROJECT_PROPOSAL_DRAFT.md` as technical background rather than submission-ready text. Inspect `car_classifier.py`, `README.md`, and `results/classification_metrics.json` for what is actually implemented. A sensible technical next step is to resolve the approved track and compliance plan with the supervisor before expanding the prototype.

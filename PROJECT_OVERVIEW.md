@@ -1,12 +1,14 @@
 # Car and Pedestrian Detection in Image Frames
 
+> **Status:** This describes the intended full-frame localization system, not the current implementation. The current code only classifies cropped images for car/no-car. The official K14 requirements and unresolved compliance decisions are documented in `PROJECT_REQUIREMENTS_SUMMARY.md`.
+
 ## Project goal
 
 The project will take a single image frame and find the cars and pedestrians in it. The result will show the original image with a labeled box around each detected object, the box coordinates in pixels, and the time it took to process the frame. It will also display **Car present** and **Pedestrian present**, each derived from whether the corresponding model found any objects.
 
 The central experiment is to measure how accurately two locally trained models can find and locate objects while keeping processing time low on the computer used for the demonstration. The demo will use a few selected frames. A larger set of unseen frames will be used to measure accuracy and speed.
 
-## How the two AIs learn
+## How the two classifiers are trained
 
 | Model | Positive training examples | Negative training examples |
 | --- | --- | --- |
@@ -69,4 +71,4 @@ The current car prototype was trained on **840 UIUC crops** and correctly classi
 4. Build the image-selection demo with annotated frames, coordinate output, presence labels, and timing.
 5. Evaluate the completed detector on held-out scenes and document where both models succeed or miss objects.
 
-The earlier proposal draft describes the frame-level presence workflow. This overview adds a box for each detected object and defines how the system obtains and evaluates the coordinates. [Original proposal outline](proposal_plan.md)
+This overview describes the intended localization outputs. `proposal_plan.md` records the current decisions and unknowns. `PROJECT_PROPOSAL_DRAFT.md` contains extra technical detail for background, but the official proposal form may prohibit solution details; see `PROJECT_REQUIREMENTS_SUMMARY.md` before preparing a submission.

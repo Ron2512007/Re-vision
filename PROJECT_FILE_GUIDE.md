@@ -9,6 +9,8 @@ car project/
 ├── README.md                         # Quick start and measured car-crop baseline
 ├── PROJECT_FILE_GUIDE.md             # This map: what is where and why
 ├── CLAUDE_HANDOFF.md                 # Brief and instructions for creating the proposal PDF
+├── PROMPT_FOR_CLAUDE.md               # Copy-ready prompt to send to the collaborator's Claude
+├── PROJECT_REQUIREMENTS_SUMMARY.md   # English summary of official Hebrew project requirements
 ├── FILES_TO_SHARE.md                 # Checklist of materials to share with another LLM
 ├── HANDOFF.md                        # Technical status, design, evaluation, next steps
 ├── PROJECT_PROPOSAL_DRAFT.md         # Main written proposal draft and references
@@ -29,6 +31,7 @@ car project/
 └── .demo-assets/
     ├── CarData.tar.gz                 # Cached UIUC source archive for setup_demo.py
     ├── DC-ped-dataset_base.tar.gz     # Supplied pedestrian data archive for planned work
+    ├── requirements/                  # Official K14 project criteria and procedure PDFs
     └── proposals/                     # Supplied example proposals and extracted previews
 ```
 
@@ -38,7 +41,7 @@ An empty `.demo-assets/photos/` folder may exist in a local checkout, but it con
 
 ## What to read first
 
-For a collaborator creating the written PDF, read `CLAUDE_HANDOFF.md`, then `PROJECT_PROPOSAL_DRAFT.md`. Consult `PROJECT_OVERVIEW.md` and `HANDOFF.md` to confirm the planned system and implementation status. The example PDFs in `.demo-assets/proposals/` are presentation/context examples only; they are not evidence about this project.
+For a collaborator creating the written proposal PDF, read `PROMPT_FOR_CLAUDE.md`, `CLAUDE_HANDOFF.md`, and `PROJECT_REQUIREMENTS_SUMMARY.md` first. The original Hebrew PDFs in `.demo-assets/requirements/` control. Then inspect `PROJECT_PROPOSAL_DRAFT.md`, `PROJECT_OVERVIEW.md`, and the code/results to separate the draft idea from implemented facts. The example PDFs in `.demo-assets/proposals/` are contextual examples only; they are not evidence about this project.
 
 For someone running or changing the current classifier, read `README.md`, install `requirements.txt`, and inspect `car_classifier.py` and `setup_demo.py`. `data/uiuc/` is the prepared input dataset. `results/` contains the saved model and the result from its fixed held-out crop split.
 

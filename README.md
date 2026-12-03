@@ -1,16 +1,13 @@
 # Re-vision
 An Intelligent Computer Vision System for Vehicle and Pedestrian Detection Using Selective Image-Region Processing.
 
-Preparing the written proposal PDF with Claude? Start with [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md). [FILES_TO_SHARE.md](FILES_TO_SHARE.md) lists the project materials included in this repository.
-
-For a folder-by-folder explanation, see [PROJECT_FILE_GUIDE.md](PROJECT_FILE_GUIDE.md).
-
+Preparing the project proposal PDF with Claude? Start with [PROMPT_FOR_CLAUDE.md](PROMPT_FOR_CLAUDE.md). The official K14 criteria and procedure PDFs are in `.demo-assets/requirements/`; see [their English working summary](PROJECT_REQUIREMENTS_SUMMARY.md). [PROJECT_FILE_GUIDE.md](PROJECT_FILE_GUIDE.md) maps the repository, and [FILES_TO_SHARE.md](FILES_TO_SHARE.md) lists the handoff materials.
 
 This project classifies each input image as **Car** or **No car**.
 
 The downloaded dataset has 550 car images and 500 no-car images. They are grayscale, 100×40-pixel crops. Car examples show side views. The source labels are preserved in `data/uiuc/labels.csv`, alongside a fixed 80/20 train/test split. [UIUC car dataset](https://cogcomp.seas.upenn.edu/Data/Car/)
 
-## This week's experiment
+## Baseline experiment
 
 A HOG feature extractor and linear SVM were trained locally on 840 images. It classified **209 of 210** held-out crops correctly.
 
@@ -23,7 +20,7 @@ Open [the sample results](results/dataset_preview.png) to see examples from both
 
 This is a seed-42 random split of the source training crops. The script checks for exact and mirrored duplicates across the split. Related source frames may still be similar. Full-photo performance needs testing.
 
-> I found a labeled car/no-car dataset, prepared a reproducible split, and trained a first classifier. It got 209 of 210 held-out crop examples right. The next experiment is testing on ordinary photos.
+This is an initial crop-classification baseline. The next evaluation must use representative full images and separate object-detection metrics; this result alone does not establish performance on ordinary photos.
 
 ## Run
 

@@ -1,104 +1,44 @@
-# Proposal planning draft
+# Re-vision Proposal Planning Notes
 
-Working title — **Efficient Car and Pedestrian Classification in Image Frames**
+This file summarizes the current proposal direction and the unresolved choices that Claude must not fill in by guessing. The official K14 proposal procedure and assessment rubric are in `.demo-assets/requirements/`; see `PROJECT_REQUIREMENTS_SUMMARY.md` for a navigation summary and check the original Hebrew documents for exact requirements.
 
-This is a planning outline for the written proposal. It follows the supplied examples' progression through the problem, algorithm, system workflow, testing and development schedule.
+## Deliverable and authority
 
-## Confirmed scope and remaining decisions
+The current requested deliverable is the **project proposal**, not the final project book. The official proposal form asks the student to define the algorithmic problem, discuss relevant algorithms and rationale, describe the project and its background, identify relevant processes/technology/data, and provide formal and timetable details. The procedure says not to present how the problem will be solved. The much longer final-book structure and formatting requirements apply later.
 
-| Decision | Current position |
-| --- | --- |
-| Categories | Both cars and pedestrians |
-| Training approach | Train our own classifiers using labeled examples |
-| Demonstration | A few selected image frames |
-| Frame content | Representative examples will establish object size, viewpoints, background and resolution |
-| Submission date and runtime device | To be recorded before assigning dates and a hardware-specific speed target |
+If this note or another project draft conflicts with the official documents, the official documents control. Confirm any uncertain interpretation with the project supervisor.
 
-## 1. Background and project objective
+## Current project idea
 
-Explain the challenge of recognizing cars and pedestrians accurately with low processing cost. Introduce image classification, training and prediction, and the relationship between accuracy, model complexity and prediction time.
+- Working title: **An Intelligent Computer Vision System for Vehicle and Pedestrian Detection Using Selective Image-Region Processing**.
+- Intended domain: computer vision for cars and pedestrians in selected still images.
+- Intended final outcome in existing planning: identify objects and return boxes, but this scope must be checked against the approved project proposal.
+- Implemented baseline: a Python/OpenCV HOG plus linear-SVM classifier for individual car/no-car crops.
+- Measured result: 209/210 held-out crops classified correctly (109/110 car, 100/100 no-car); this is not a full-frame detection result.
 
-The proposed system will accept an image frame and produce two independent answers, whether a car is present and whether a pedestrian is present. Both answers refer to the same frame.
+## Do not present as completed
 
-The central experimental question is how accurately classifiers trained for these two categories can recognize their presence while maintaining low processing time per frame on the chosen computer.
+Pedestrian training/inference, full-frame localization, bounding boxes, a user-facing application, deployment architecture, asynchronous/parallel processing, security work, scene-level validation, and full-frame runtime measurements are not implemented in this repository.
 
-## 2. User workflow and visible result
+## Decisions to resolve before finalizing the proposal
 
-The user selects an image frame and starts classification. The application displays the original image, its car and pedestrian labels, and the measured processing time.
+1. Which scope and project track were approved by the supervisor: machine learning, advanced algorithmic engineering, or a combination?
+2. What implementation plan will address the rubric's compiled-language or integrated two-language requirement? Current code is Python-only.
+3. How will the project demonstrate white-box work and meaningful implementation/adaptation of the core algorithm? Current HOG/SVM code calls OpenCV implementations.
+4. How will the machine-learning deployment requirement be met: two logically connected machines in a pipeline, or a sufficiently complex single-machine architecture with multiple outputs? This has not been designed or approved.
+5. What async/parallel processing, architecture layering, security, and performance/load work will be included for the selected track?
+6. Does the approved scope require full object localization, or only presence classification? The current overview and proposal draft describe localization; an older draft used presence-only classification.
+7. What language, institution/student/supervisor fields, timetable, submission date, data conditions, and formatting does the supervisor require?
 
-The demonstration can use four to eight frames covering these four cases.
+Until answered, leave these as open decisions. Do not claim the current prototype satisfies the requirements.
 
-| Example content | Car present | Pedestrian present |
-| --- | --- | --- |
-| Cars alone | Yes | No |
-| Pedestrians alone | No | Yes |
-| Cars and pedestrians together | Yes | Yes |
-| Neither category | No | No |
+## Data and evidence available now
 
-The proposal will include a sketch of this screen and a description of the selected example frames. A larger held-out set will support quantitative evaluation.
+- `data/uiuc/` contains 550 car crops, 500 no-car crops, and `labels.csv` with a fixed seed-42 train/test split.
+- The car baseline trained on 840 crops and tested on 210 crops.
+- `.demo-assets/DC-ped-dataset_base.tar.gz` is a supplied archive for possible pedestrian work; the repository does not show a prepared pedestrian dataset or trained pedestrian model. Verify its source terms before use or redistribution.
+- The repository contains no labeled full-frame evaluation set. Do not report box precision/recall/F1, presence performance on ordinary scenes, or frame processing speed as measured results.
 
-## 3. Algorithm and model development
+## Proposal content direction
 
-Use Histograms of Oriented Gradients (HOG) and a linear Support Vector Machine (SVM) as the initial method. HOG computes image features from local gradients. SVM training learns the decision boundary from labeled examples. The existing car experiment provides a concrete starting point. [HOG and linear SVM paper](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf)
-
-Train one binary classifier for car presence and another for pedestrian presence. Each learns from its own positive and negative labels. At prediction time, both process the same selected frame.
-
-Describe image preparation, HOG feature extraction, classifier training and conversion of predictions into the two visible labels. Select feature dimensions and training settings after inspecting representative input frames. The initial results will guide any later model changes.
-
-## 4. Data preparation
-
-For cars, UIUC supplies 550 positive and 500 negative training crops. Its small side-view images support a preliminary classification experiment. [UIUC dataset](https://cogcomp.seas.upenn.edu/Data/Car/)
-
-For pedestrians, the Daimler classification dataset provides grayscale pedestrian and non-pedestrian crops with established training and test groups. A starter subset can use approximately 500 examples per class while retaining those source groups. Include its research-use license with any prepared copy. [Daimler dataset README](http://www.lookingatpeople.com/data/Daimler/pami06-munder-gavrila/README_benchmark.txt)
-
-The selected image conditions determine the final data requirement. Wide scenes require representative full-frame training and evaluation examples. Those examples should cover cars alone, pedestrians alone, both together, and neither. Each image receives separate car-presence and pedestrian-presence labels.
-
-Separate source scenes or recording sessions before splitting the data. Keep neighboring frames and augmented variants together. Preserve Daimler's established source groups. Use validation examples for model decisions and a separate held-out set for the final evaluation. [Grouped evaluation guidance](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data)
-
-## 5. System architecture
-
-The initial implementation can run locally in Python.
-
-```mermaid
-flowchart LR
-    A[Selected image frame] --> B[Load image]
-    B --> C[Prepare model input]
-    C --> D[Car classifier]
-    C --> E[Pedestrian classifier]
-    D --> F[Display image and both presence labels]
-    E --> F
-    F --> G[Report measured processing time]
-```
-
-Explain each component's responsibility, the two trained model files, data labels and result measurements. Python, NumPy and OpenCV support the initial HOG/SVM implementation.
-
-## 6. Evaluation and performance target
-
-Measure precision, recall, F1, false positives and missed examples separately for cars and pedestrians on held-out inputs. Include representative correct and incorrect predictions. For scene images, also report how often both labels are correct together.
-
-Measure the time to load and prepare a frame, run both classifiers and present the result. Report model initialization time separately. Record the computer, input resolution, model sizes, and median and slow-frame processing times across the evaluation set.
-
-The speed goal is low response time for each selected frame. Establish a numeric target after the first representative-frame benchmark. The few demonstration frames illustrate the workflow, and the larger evaluation set provides the basis for accuracy and timing measurements.
-
-Training-set size will be chosen for learning quality and experiment cost. Prediction speed will be evaluated with the trained model.
-
-## 7. Preliminary progress
-
-The car baseline has already been trained on 840 UIUC crops and evaluated on 210 held-out crops. It classified 209 correctly, with one missed car and zero false car labels. This is a preliminary result on side-view crops. Pedestrian classification and performance on representative scene frames remain to be measured. The recorded results are in [classification_metrics.json](results/classification_metrics.json).
-
-## 8. Development milestones
-
-| Phase | Reviewable result |
-| --- | --- |
-| Define input conditions | Selected example frames, image resolution and runtime computer |
-| Prepare data | Labeled examples, source documentation and reproducible splits |
-| Train classifiers | Car and pedestrian models trained on the prepared examples |
-| Validate and refine | Error examples, validation results and measured prediction cost |
-| Build the frame demo | Image selection, both visible labels and timing measurements |
-| Evaluate and document | Held-out frame results, limitations, final demonstration and written report |
-
-Assign dates after confirming the submission deadline. Allocate time for matching the training data to the selected frame conditions.
-
-## Proposed written-proposal order
-
-Introduction and motivation → project description and user workflow → theoretical background → algorithm and training method → datasets and preparation → architecture and processing diagram → evaluation and demonstration plan → technologies → development timetable → references.
+Use the official proposal form's fields and distinguish the problem, prior algorithm concepts, rationale, and project description from a final implementation design. The current `PROJECT_PROPOSAL_DRAFT.md` is internal technical background and must be shortened/reframed where it conflicts with the no-solution instruction. Ask the owner/supervisor about the open decisions above before making claims about approval or compliance.
