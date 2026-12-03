@@ -1,6 +1,8 @@
 # Re-vision
 An Intelligent Computer Vision System for Vehicle and Pedestrian Detection Using Selective Image-Region Processing.
 
+Preparing the written proposal PDF with Claude? Start with [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md). [FILES_TO_SHARE.md](FILES_TO_SHARE.md) lists the project materials included in this repository.
+
 
 This project classifies each input image as **Car** or **No car**.
 
