@@ -21,7 +21,7 @@ The full-frame detector, pedestrian classifier, interface, deployment architectu
 
 ## Requirements that need an explicit decision
 
-The official documents describe requirements that the current implementation does not demonstrate: a compiled language or two integrated programming languages, meaningful white-box implementation/adaptation of the core algorithm, and a qualifying machine-learning deployment architecture. The machine-learning procedure specifies a pipeline across two logically connected machines or a sufficiently complex single-machine design with multiple outputs. The advanced algorithmic-engineering track also calls for async/parallel processing and attention to security, architecture, and performance.
+The official documents describe requirements that the current implementation does not demonstrate: a compiled language or two integrated programming languages, meaningful white-box implementation/adaptation of the core algorithm, and a qualifying machine-learning deployment architecture. The machine-learning track specifically calls for a deep-learning model and understanding of forward propagation, backpropagation, and loss; HOG plus SVM does not meet that requirement by itself. It also specifies a pipeline across two logically connected machines or a sufficiently complex single-machine design with multiple outputs. The advanced algorithmic-engineering track calls for async/parallel processing and attention to security, architecture, and performance.
 
 Do not claim compliance or invent planned changes. Ask the project owner which track and scope were approved and what implementation changes are planned; if unknown, flag each as unresolved for supervisor confirmation.
 

@@ -25,10 +25,11 @@ Pedestrian training/inference, full-frame localization, bounding boxes, a user-f
 1. Which scope and project track were approved by the supervisor: machine learning, advanced algorithmic engineering, or a combination?
 2. What implementation plan will address the rubric's compiled-language or integrated two-language requirement? Current code is Python-only.
 3. How will the project demonstrate white-box work and meaningful implementation/adaptation of the core algorithm? Current HOG/SVM code calls OpenCV implementations.
-4. How will the machine-learning deployment requirement be met: two logically connected machines in a pipeline, or a sufficiently complex single-machine architecture with multiple outputs? This has not been designed or approved.
-5. What async/parallel processing, architecture layering, security, and performance/load work will be included for the selected track?
-6. Does the approved scope require full object localization, or only presence classification? The current overview and proposal draft describe localization; an older draft used presence-only classification.
-7. What language, institution/student/supervisor fields, timetable, submission date, data conditions, and formatting does the supervisor require?
+4. If machine learning is selected, what deep-learning model and learning-process implementation will be used? Current HOG/SVM code is not deep learning.
+5. How will the machine-learning deployment requirement be met: two logically connected machines in a pipeline, or a sufficiently complex single-machine architecture with multiple outputs? This has not been designed or approved.
+6. What async/parallel processing, architecture layering, security, and performance/load work will be included for the selected track?
+7. Does the approved scope require full object localization, or only presence classification? The current overview and proposal draft describe localization, but the approved scope is unknown.
+8. What language, institution/student/supervisor fields, signed forms, timetable, actual submission date, data conditions, and formatting does the supervisor require?
 
 Until answered, leave these as open decisions. Do not claim the current prototype satisfies the requirements.
 
@@ -36,6 +37,7 @@ Until answered, leave these as open decisions. Do not claim the current prototyp
 
 - `data/uiuc/` contains 550 car crops, 500 no-car crops, and `labels.csv` with a fixed seed-42 train/test split.
 - The car baseline trained on 840 crops and tested on 210 crops.
+- The recorded baseline uses the OpenCV dependency pinned in `requirements.txt` (`opencv-python-headless==4.12.0.88`); results from another version are separate experiments.
 - `.demo-assets/DC-ped-dataset_base.tar.gz` is a supplied archive for possible pedestrian work; the repository does not show a prepared pedestrian dataset or trained pedestrian model. Verify its source terms before use or redistribution.
 - The repository contains no labeled full-frame evaluation set. Do not report box precision/recall/F1, presence performance on ordinary scenes, or frame processing speed as measured results.
 
