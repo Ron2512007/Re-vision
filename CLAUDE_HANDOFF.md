@@ -6,6 +6,8 @@ Create a polished, submission-ready PDF project proposal for **Re-vision: An Int
 
 Start with `PROJECT_PROPOSAL_DRAFT.md` for the proposal content. Use `PROJECT_OVERVIEW.md` and `proposal_plan.md` to clarify the intended workflow, algorithm, evaluation, and unresolved decisions. Read `HANDOFF.md` for the distinction between the current prototype and planned system. `README.md` records how to reproduce and inspect the current baseline.
 
+For a folder-by-folder map of the repository, see `PROJECT_FILE_GUIDE.md`.
+
 ## Project in brief
 
 The intended system processes a still image and detects cars and pedestrians. It should draw a labeled bounding box for each object, report each box as `(x, y, width, height)` in original-image pixels, answer whether each class is present, and report processing time. The planned initial approach is two separate class-specific HOG plus linear SVM classifiers, with multi-scale sliding-window scanning and non-maximum suppression.

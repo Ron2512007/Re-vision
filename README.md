@@ -3,6 +3,8 @@ An Intelligent Computer Vision System for Vehicle and Pedestrian Detection Using
 
 Preparing the written proposal PDF with Claude? Start with [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md). [FILES_TO_SHARE.md](FILES_TO_SHARE.md) lists the project materials included in this repository.
 
+For a folder-by-folder explanation, see [PROJECT_FILE_GUIDE.md](PROJECT_FILE_GUIDE.md).
+
 
 This project classifies each input image as **Car** or **No car**.
 
